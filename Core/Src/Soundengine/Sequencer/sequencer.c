@@ -638,6 +638,8 @@ IN_ITCM_RAM void seq_setPendingPatternActive()
 		seq_copyPatternToBackupBuffer(seq_pendingPattern);
 
 		seq_activePattern = seq_pendingPattern;
+		//the autosave keeps the pattern that plays now (with its kit, see preset_processTimer())
+		preset_touchTimer(PRESET_PAT_TIMER);
 
 		activeParameters[PAR_SHUFFLE] = seq_patternSet.shuffle[seq_activePattern];
 		seq_setShuffle(activeParameters[PAR_SHUFFLE]/127.f);

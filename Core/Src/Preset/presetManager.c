@@ -185,8 +185,9 @@ void preset_touchTimer(PresetTimer type)
 	}
 	else if(type==PRESET_STOP_PAT_TIMER)
 	{
-		//abort pattern save timer, since seq is running again...
-		preset_patDirty = 0;
+		//(this used to cancel a pending pattern autosave, so a pattern chosen less than
+		//PRESET_SAVE_TIME before pressing play wasn't restored after a reboot; the kit autosave
+		//already runs while playing, so the pattern's stays pending too)
 	}
 
 };
@@ -664,25 +665,19 @@ FRESULT preset_clearTmpFolder()
 }
 
 
+//the autosave of the pattern (tmp.pat) and the kit (tmp.snd): both are written together, whichever
+//is due. They are restored together at power-on; written separately, a reboot could bring back a
+//pattern with another pattern's kit.
 void preset_processTimer()
 {
-	if(preset_patDirty == 1)
-	{
-		if(HAL_GetTick()-preset_patTimer >= PRESET_SAVE_TIME )
-		{
-			preset_patDirty = 0;
-			preset_saveTmpPat();
-		}
-	}
-
-	if(preset_kitDirty == 1)
-	{
-		if(HAL_GetTick()-preset_kitTimer >= PRESET_SAVE_TIME )
-		{
-			preset_kitDirty = 0;
-			preset_saveTmpKit();
-		}
-	}
+	const uint8_t patDue = preset_patDirty == 1 && HAL_GetTick()-preset_patTimer >= PRESET_SAVE_TIME;
+	const uint8_t kitDue = preset_kitDirty == 1 && HAL_GetTick()-preset_kitTimer >= PRESET_SAVE_TIME;
+	if(!patDue && !kitDue)
+		return;
+	preset_patDirty = 0;
+	preset_kitDirty = 0;
+	preset_saveTmpPat();
+	preset_saveTmpKit();
 }
 
 
