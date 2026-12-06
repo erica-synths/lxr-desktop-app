@@ -1190,8 +1190,8 @@ static void buttonHandler_seqButtonPressed(uint8_t seqButtonPressed)
 				led_clearAllBlinkLeds();
 				led_setBlinkLed(led_idx2StepLed(seqButtonPressed), 1);
 
-				frontPanel_sendData(SEQ_CC, SEQ_REQUEST_EUKLID_PARAMS,
-						menu_activePage/*menu_getActiveVoice()*/);
+				//the Euclid settings of the active track (this sent the menu page number, 16)
+				frontPanel_sendData(SEQ_CC, SEQ_REQUEST_EUKLID_PARAMS, menu_getActiveVoice());
 				//update autosave pattern on manual pattern change
 				preset_touchTimer(PRESET_PAT_TIMER);
 
