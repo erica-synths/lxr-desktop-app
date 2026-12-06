@@ -2307,6 +2307,10 @@ FRESULT preset_createProject(uint8_t presetNr)
 
 	preset_clearTmpFolder();
 
+	//send the default settings (tempo, clock, MIDI, ...) to the sequencer, like a loaded project does
+	//in preset_loadGlobals(): otherwise the new project shows 120 bpm but plays at the previous tempo
+	menu_sendAllGlobals();
+
 	return FR_OK;
 }
 //----------------------------------------------------
