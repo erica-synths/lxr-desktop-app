@@ -32,7 +32,17 @@ static __inline uint8_t fast_log2 (const uint32_t val)
 //-----------------------------------------------------------
 static __inline int freqToMidiNote(const float f)
 {
-	return (12*fast_log2((uint32_t)(f/440.f)))+70;
+	const uint32_t r = (uint32_t)(f/440.f);
+	/* r is 0 for every frequency below 440 Hz, which is most of this
+	   instrument's range, and __CLZ(0) is undefined. On this core the
+	   instruction answers 32, so fast_log2 returned (uint8_t)(31-32) = 255,
+	   this returned 12*255+70 = 3130, and freqToTableIndex() truncated that to
+	   wavetable row 4, because 260 does not fit in the uint8_t it returns.
+	   Any value from 48 to 59 gives row 4 through the /12 below, and
+	   freqToMidiNote() has no other caller, so returning 58 leaves the
+	   selected row exactly as it has always been on the device. */
+	if(!r) return 58;
+	return (12*fast_log2(r))+70;
 }
 //-----------------------------------------------------------
 static __inline uint8_t freqToTableIndex(const float f)
