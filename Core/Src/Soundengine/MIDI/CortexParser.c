@@ -882,6 +882,8 @@ static void frontParser_handleSeqCC()
 		break;
 
 	case FRONT_SEQ_REQUEST_EUKLID_PARAMS:
+		//the track number indexes the 7-entry Euclid arrays: ignore anything else
+		if(cortex_midiMsg.data2 >= NUM_TRACKS) break;
 
 //	case SEQ_EUKLID_LENGTH:
 		activeParameters[PAR_EUKLID_LENGTH] = euklid_getLength(cortex_midiMsg.data2);//frontParser_midiMsg.data2;
