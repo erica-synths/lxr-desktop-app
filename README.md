@@ -63,7 +63,7 @@ When the build has finished it shows where the update file is and how to install
 ```
 ======================================================================
   Firmware update file:
-    .../lxr_desktop_app/build/release/LXR_V2_V1.7.img
+    .../lxr_desktop_app/build/release/LXR_V2_V1.8.img
   ...
 ```
 

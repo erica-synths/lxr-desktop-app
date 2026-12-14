@@ -20,7 +20,7 @@ if(NOT CMAKE_TOOLCHAIN_FILE)
 endif()
 
 project(LXR_V2_STM32F765
-    VERSION 1.7
+    VERSION 1.8
     DESCRIPTION "LXR V2 drum machine firmware"
     LANGUAGES C ASM
 )
