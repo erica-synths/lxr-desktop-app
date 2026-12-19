@@ -1966,10 +1966,25 @@ void midiParser_parseUartData(unsigned char data)
 
   uint8_t parseMsg = 0;
 
-  // if (data == 0xF8)
-  // {
-  //   return;
-  // }
+  /* System realtime bytes (0xF8-0xFF: clock, start, continue, stop, active
+     sensing, reset) are single-byte messages that a sender may put anywhere,
+     even between the bytes of another message. Handle them on their own and
+     leave the message being received (parserState, midiMsg_tmp) untouched.
+
+     They used to go through midiMsg_tmp like any other status byte, which
+     kept the length of the previous message. MIDI thru then sent a clock
+     together with the data bytes of that message (F8 3C 64 after a note on),
+     which the next device reads as a repeated note (hanging notes), and a
+     clock inside a message cut it short. */
+  if(data >= 0xF8)
+  {
+    const MidiMsg realtime = {
+      .status = data,
+      .bits = { .source = midiSourceMIDI, .sysxbyte = 0, .length = 0 }
+    };
+    midiParser_parseMidiMessage(realtime);
+    return;
+  }
 
 	if(data & 0x80)
   {
