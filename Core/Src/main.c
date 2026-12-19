@@ -354,7 +354,8 @@ lcd_clear();
 lcd_string("Sonic Potions");
 //goto 2nd line
 lcd_setcursor(0,2);
-lcd_string("LXR2 Drums V");
+// "LXR2 Drums" + " 1.8.1" fills the 16 characters of the line (FIRMWARE_VERSION starts with a space)
+lcd_string("LXR2 Drums");
 lcd_string(FIRMWARE_VERSION);
 #endif
 
